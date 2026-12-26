@@ -68,20 +68,20 @@ Ejemplo: el navegador pide la lista de libros en `/books`.
 
 ```mermaid
 flowchart LR
-    N(["Navegador"])
+    N(["Navegador<br/>localhost:8000/books"])
     R["1 · Ruta<br/>routes/web.php"]
-    C["2 · Controlador<br/>BookController.php"]
+    C["2 · Controlador<br/>BookController.php<br/>método index"]
     M["3 · Modelo<br/>Book.php"]
     D[("Base de datos<br/>tabla books")]
-    V["4 · Vista<br/>index.blade.php"]
+    V["4 · Vista<br/>index.blade.php<br/>arma el HTML"]
 
-    N -->|"pide /books"| R
-    R -->|"llama a index"| C
+    N -->|"quiero ver /books<br/>(petición GET)"| R
+    R -->|"llama al<br/>método index"| C
     C -->|"pide los libros"| M
     M <-->|"consulta"| D
     M -->|"devuelve los libros"| C
     C -->|"le pasa los libros"| V
-    V -->|"HTML con la lista"| N
+    V -->|"HTML: se ve la lista"| N
 ```
 
 | Orden | Archivo | Qué hace |
