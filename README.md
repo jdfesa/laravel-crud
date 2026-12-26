@@ -66,6 +66,24 @@ Para ejecutar las pruebas: `php artisan test`.
 
 Ejemplo: el navegador pide la lista de libros en `/books`.
 
+```mermaid
+flowchart LR
+    N(["Navegador"])
+    R["1 · Ruta<br/>routes/web.php"]
+    C["2 · Controlador<br/>BookController.php"]
+    M["3 · Modelo<br/>Book.php"]
+    D[("Base de datos<br/>tabla books")]
+    V["4 · Vista<br/>index.blade.php"]
+
+    N -->|"pide /books"| R
+    R -->|"llama a index"| C
+    C -->|"pide los libros"| M
+    M <-->|"consulta"| D
+    M -->|"devuelve los libros"| C
+    C -->|"le pasa los libros"| V
+    V -->|"HTML con la lista"| N
+```
+
 | Orden | Archivo | Qué hace |
 |---|---|---|
 | 1 | `routes/web.php` | Une la URL con el controlador |
