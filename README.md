@@ -91,6 +91,15 @@ flowchart LR
 | 3 | `app/Models/Book.php` | Consulta la tabla `books` |
 | 4 | `resources/views/books/index.blade.php` | Muestra los libros en HTML |
 
+Las demás operaciones siguen un camino parecido. Cambian la petición y el método del controlador:
+
+| Petición | Para qué | Método del controlador |
+|---|---|---|
+| GET | Ver libros | `index` |
+| POST | Crear un libro | `store` |
+| PUT | Actualizar un libro | `update` |
+| DELETE | Eliminar un libro | `destroy` |
+
 ## Conexión a la base de datos
 
 Se configura en el archivo `.env`:
