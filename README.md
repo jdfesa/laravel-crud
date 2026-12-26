@@ -84,6 +84,13 @@ flowchart LR
     V -->|"HTML: se ve la lista"| N
 ```
 
+**Cómo leerlo:** seguir los números del 1 al 4.
+
+1. La **ruta** recibe el pedido.
+2. El **controlador** lo atiende.
+3. El **modelo** trae los libros.
+4. La **vista** los muestra.
+
 | Orden | Archivo | Qué hace |
 |---|---|---|
 | 1 | `routes/web.php` | Une la URL con el controlador |
