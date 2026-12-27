@@ -1,69 +1,22 @@
 # Biblioteca: CRUD en Laravel 13
 
-Proyecto para la materia Programación Orientada a Objetos. Muestra el patrón
-Modelo-Vista-Controlador (MVC) con una sola entidad: libros.
+![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
+
+Aplicación web para administrar los libros de una biblioteca. La hice para la materia Programación
+Orientada a Objetos, para practicar el patrón Modelo-Vista-Controlador (MVC) con una sola entidad:
+libros.
+
+- Crear, ver, editar y eliminar libros
+- Validación de datos con mensajes en español
+- Funciona sin conexión a internet
+
+![Lista de libros con título, autor, año y estado, y botones para editar y eliminar](docs/screenshot.png)
 
 Para entender cómo funciona, de lo más simple a lo más complejo:
 [Explicación del proyecto](docs/explanation.md).
-
-## Plataforma
-
-| Herramienta | Versión |
-|---|---|
-| Sistema operativo | Debian 13 |
-| PHP | 8.4 |
-| Composer | 2.8 |
-| Laravel | 13 |
-| Base de datos | SQLite |
-| Diseño | Bootstrap 5.3 |
-
-**¿Por qué no XAMPP?** Laravel 13 necesita PHP 8.3 o superior y el XAMPP que
-encontramos trae PHP 8.2. Por eso PHP se instala desde los repositorios de Debian.
-
-## 1. Instalar los requisitos
-
-```bash
-sudo apt install php-cli php-sqlite3 php-mbstring php-xml php-curl php-zip unzip composer
-```
-
-| Paquete | Para qué sirve |
-|---|---|
-| `php-cli` | Ejecuta PHP y los comandos `php artisan` |
-| `php-sqlite3` | Permite que PHP use SQLite |
-| `php-mbstring` | Maneja textos con acentos y ñ |
-| `php-xml` | Lee y escribe XML; Laravel lo exige |
-| `php-curl` | Permite que PHP haga peticiones por internet |
-| `php-zip` y `unzip` | Descomprimen lo que descarga Composer |
-| `composer` | Descarga Laravel y las librerías de PHP |
-
-## 2. Cómo se creó el proyecto
-
-```bash
-composer create-project "laravel/laravel:^13.0" laravel-crud
-
-# Crea el modelo, la migración y el controlador
-php artisan make:model Book --migration --controller --resource
-```
-
-Bootstrap es un solo archivo, `public/css/bootstrap.min.css`, y se importa en
-`resources/views/layout.blade.php`. Está dentro del proyecto para que funcione sin internet.
-
-## 3. Ponerlo en marcha en otra máquina
-
-Dentro de la carpeta del proyecto:
-
-```bash
-composer install                  # descarga las librerías en vendor/
-cp .env.example .env              # crea la configuración local
-php artisan key:generate          # genera la clave de la aplicación
-touch database/database.sqlite    # crea el archivo de la base de datos
-php artisan migrate               # crea las tablas
-php artisan serve                 # inicia el servidor
-```
-
-Abrir <http://localhost:8000/books>.
-
-Para ejecutar las pruebas: `php artisan test`.
 
 ## Estructura del proyecto
 
@@ -113,7 +66,7 @@ laravel-crud/
 | `public/` | Lo único a lo que el navegador accede directamente, como el CSS |
 | `config/` | La configuración de Laravel, que toma sus valores del `.env` |
 
-`.env` y `database.sqlite` no están en GitHub: se crean al [ponerlo en marcha](#3-ponerlo-en-marcha-en-otra-máquina).
+`.env` y `database.sqlite` no están en GitHub: se crean al [ponerlo en marcha](#ponerlo-en-marcha).
 Tampoco `vendor/`, donde Composer descarga Laravel. Las carpetas `bootstrap/` y `storage/` las usa
 Laravel por dentro; `bootstrap/` no tiene relación con el Bootstrap del diseño.
 
@@ -173,3 +126,62 @@ DB_CONNECTION=sqlite
 SQLite guarda todo en `database/database.sqlite`, por eso no necesita servidor,
 usuario ni contraseña. El archivo `.env` no se sube a GitHub porque puede tener
 claves; `.env.example` sirve de plantilla.
+
+## Instalación
+
+| Herramienta | Versión |
+|---|---|
+| Sistema operativo | Debian 13 |
+| PHP | 8.4 |
+| Composer | 2.8 |
+| Laravel | 13 |
+| Base de datos | SQLite |
+| Diseño | Bootstrap 5.3 |
+
+**¿Por qué no XAMPP?** Laravel 13 necesita PHP 8.3 o superior y el XAMPP que
+encontré trae PHP 8.2. Por eso PHP se instala desde los repositorios de Debian.
+
+### Requisitos
+
+```bash
+sudo apt install php-cli php-sqlite3 php-mbstring php-xml php-curl php-zip unzip composer
+```
+
+| Paquete | Para qué sirve |
+|---|---|
+| `php-cli` | Ejecuta PHP y los comandos `php artisan` |
+| `php-sqlite3` | Permite que PHP use SQLite |
+| `php-mbstring` | Maneja textos con acentos y ñ |
+| `php-xml` | Lee y escribe XML; Laravel lo exige |
+| `php-curl` | Permite que PHP haga peticiones por internet |
+| `php-zip` y `unzip` | Descomprimen lo que descarga Composer |
+| `composer` | Descarga Laravel y las librerías de PHP |
+
+### Ponerlo en marcha
+
+```bash
+git clone https://github.com/jdfesa/laravel-crud.git
+cd laravel-crud
+composer install                  # descarga las librerías en vendor/
+cp .env.example .env              # crea la configuración local
+php artisan key:generate          # genera la clave de la aplicación
+touch database/database.sqlite    # crea el archivo de la base de datos
+php artisan migrate               # crea las tablas
+php artisan serve                 # inicia el servidor
+```
+
+Abrir <http://localhost:8000/books>.
+
+Para ejecutar las pruebas: `php artisan test`.
+
+## Cómo se creó el proyecto
+
+```bash
+composer create-project "laravel/laravel:^13.0" laravel-crud
+
+# Crea el modelo, la migración y el controlador
+php artisan make:model Book --migration --controller --resource
+```
+
+Bootstrap es un solo archivo, `public/css/bootstrap.min.css`, y se importa en
+`resources/views/layout.blade.php`. Está dentro del proyecto para que funcione sin internet.
