@@ -3,6 +3,9 @@
 Proyecto para la materia Programación Orientada a Objetos. Muestra el patrón
 Modelo-Vista-Controlador (MVC) con una sola entidad: libros.
 
+Para entender cómo funciona, de lo más simple a lo más complejo:
+[Explicación del proyecto](docs/explanation.md).
+
 ## Plataforma
 
 | Herramienta | Versión |
@@ -61,6 +64,58 @@ php artisan serve                 # inicia el servidor
 Abrir <http://localhost:8000/books>.
 
 Para ejecutar las pruebas: `php artisan test`.
+
+## Estructura del proyecto
+
+Solo aparece lo más importante:
+
+```text
+laravel-crud/
+├── app/
+│   ├── Http/Controllers/
+│   │   └── BookController.php    # las operaciones del CRUD
+│   └── Models/
+│       └── Book.php              # un libro
+├── config/
+│   └── database.php              # lee la conexión del .env
+├── database/
+│   ├── migrations/               # ..._create_books_table.php crea la tabla
+│   └── database.sqlite           # los datos
+├── docs/
+│   └── explanation.md            # explicación del proyecto
+├── public/
+│   └── css/bootstrap.min.css     # el diseño
+├── resources/views/
+│   ├── layout.blade.php          # lo común a todas las páginas
+│   └── books/
+│       ├── index.blade.php       # la lista
+│       ├── show.blade.php        # un libro
+│       ├── create.blade.php      # formulario para crear
+│       ├── edit.blade.php        # formulario para editar
+│       ├── fields.blade.php      # campos que comparten los formularios
+│       └── status.blade.php      # etiqueta Disponible o Prestado
+├── routes/
+│   └── web.php                   # las URL
+├── tests/Feature/
+│   └── BookTest.php              # prueba el CRUD completo
+├── .env                          # configuración de esta máquina
+├── artisan                       # comandos de Laravel
+└── composer.json                 # versión de Laravel y librerías
+```
+
+| Carpeta | Para qué sirve |
+|---|---|
+| `routes/` | Define qué URL existen y qué controlador atiende cada una |
+| `app/Http/Controllers/` | Reciben el pedido, usan el modelo y devuelven una vista |
+| `app/Models/` | Representan las tablas y permiten usarlas sin escribir SQL |
+| `database/migrations/` | Describen las tablas para que Laravel las cree |
+| `resources/views/` | Son las pantallas, escritas en HTML con Blade |
+| `public/` | Lo único a lo que el navegador accede directamente, como el CSS |
+| `config/` | La configuración de Laravel, que toma sus valores del `.env` |
+
+`.env` y `database.sqlite` no están en GitHub: se crean al [ponerlo en marcha](#3-ponerlo-en-marcha-en-otra-máquina).
+Tampoco `vendor/`, donde Composer descarga Laravel. Las carpetas `bootstrap/` y `storage/` las usa
+Laravel por dentro; `bootstrap/` no tiene relación con el Bootstrap del diseño.
 
 ## Recorrido de una petición
 
